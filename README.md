@@ -1,8 +1,8 @@
 # 🎤 Fan Insight Analyzer
 
-**Turn YouTube comments into actionable fan insights using AI.**
+**Turn YouTube comments into actionable fan insights using Gemini AI.**
 
-Fan Insight Analyzer is a web application built for the **Agentic Cinema Hackathon** that helps K-pop entertainment companies (and other music industry professionals) analyze fan sentiment from YouTube comments. It uses the **Gemini API** to detect trending concepts, measure sentiment, and extract recurring fan requests—transforming raw comments into strategic intelligence.
+Fan Insight Analyzer is a web application built for the **Agentic Cinema Hackathon** that helps entertainment companies (and other music industry professionals) analyze fan sentiment from YouTube comments. It uses the **Gemini API** to detect trending concepts, measure sentiment, and extract recurring fan requests—transforming raw comments into strategic intelligence.
 
 ## 🚀 Live Demo
 
