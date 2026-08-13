@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0b17" />
+    <meta name="description" content="Turn K-pop fan conversation into your next creative signal." />
+    <title>Fan Insight Analyzer — Audience intelligence for K-pop</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="glow glow-pink"></div>
+    <div class="glow glow-purple"></div>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark"><span>✦</span></span>
+        <span>Fan <strong>Insight</strong> Analyzer</span>
+      </a>
+      <div class="header-label"><span class="pulse"></span> Audience intelligence</div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Signal / culture / fandom</p>
+        <h1>Fan Insight<br /><em>Analyzer.</em></h1>
+        <p class="hero-copy">Turn K-pop audience conversation into clear creative signals. Understand what fans feel, want, and can’t stop talking about.</p>
+      </section>
+
+      <section class="analyzer-panel">
+        <div class="panel-top">
+          <div>
+            <p class="step-label">01 <span>Drop a source</span></p>
+            <h2>Analyze a video</h2>
+          </div>
+          <span class="api-badge">YOUTUBE / GEMINI</span>
+        </div>
+        <form id="analyze-form">
+          <label class="field-label" for="video-url">YouTube video URL</label>
+          <div class="url-field">
+            <span class="youtube-icon">▶</span>
+            <input id="video-url" name="url" type="url" placeholder="https://youtube.com/watch?v=..." required />
+          </div>
+          <label class="field-label focus-label" for="description">Analysis focus <span>Optional</span></label>
+          <textarea id="description" name="description" rows="2" placeholder="e.g. Look for signals around styling, performance, and the next comeback"></textarea>
+          <div class="submit-row">
+            <p class="privacy-note"><span>◈</span> Comments are analyzed for this session only.</p>
+            <div class="action-buttons">
+              <button id="sample-button" class="secondary-button" type="button">Use Sample Data</button>
+              <button id="analyze-button" type="submit">
+                <span class="button-label">Analyze fan response</span>
+                <span class="button-loader"></span>
+                <span class="button-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+          <div id="error-message" class="error-message" role="alert" hidden></div>
+        </form>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="results-heading">
+          <div>
+            <p class="step-label">02 <span>Read the room</span></p>
+            <h2>Fan response, decoded.</h2>
+          </div>
+          <div class="results-meta">
+            <span id="source-badge" class="source-badge"></span>
+            <span id="comment-count"></span>
+          </div>
+        </div>
+        <article class="summary-card">
+          <div class="summary-mark">✦</div>
+          <div><p class="card-eyebrow">The headline</p><p id="summary"></p></div>
+        </article>
+        <div id="fallback-note" class="fallback-note" hidden></div>
+        <div class="dashboard-grid">
+          <article class="dashboard-card sentiment-card">
+            <div class="card-heading"><div><p class="card-eyebrow">Emotional temperature</p><h3>Sentiment mix</h3></div><span class="mini-icon">◒</span></div>
+            <div class="chart-wrap"><canvas id="sentiment-chart"></canvas><div id="sentiment-total" class="chart-center"></div></div>
+            <div id="sentiment-legend" class="legend"></div>
+          </article>
+          <article class="dashboard-card keyword-card">
+            <div class="card-heading"><div><p class="card-eyebrow">Language fans repeat</p><h3>Conversation cloud</h3></div><span class="mini-icon">#</span></div>
+            <div id="keyword-cloud" class="keyword-cloud"></div>
+          </article>
+          <article class="dashboard-card concepts-card">
+            <div class="card-heading"><div><p class="card-eyebrow">Creative signals</p><h3>Trending concepts</h3></div><span class="mini-icon">↗</span></div>
+            <div id="concepts-list" class="concepts-list"></div>
+          </article>
+          <article class="dashboard-card requests-card">
+            <div class="card-heading"><div><p class="card-eyebrow">What fans are asking for</p><h3>Recurring requests</h3></div><span class="mini-icon">⌁</span></div>
+            <ul id="requests-list" class="requests-list"></ul>
+          </article>
+        </div>
+        <button id="new-analysis" class="new-analysis" type="button">Analyze another video <span>↗</span></button>
+      </section>
+    </main>
+    <footer class="footer"><span>FAN INSIGHT ANALYZER</span><span>Built for the people behind the next era.</span></footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+i-1.5-flash:generateContent?key={API_KEY}`
+   - Send the comments with this prompt:
+You are a social media analyst for K-pop entertainment companies. Analyze these {number} comments from a YouTube video.
+
+Identify:
+
+The top 5 trending concepts or keywords (e.g., "world tour," "new album," "concept photos," "collaboration"). For each, provide a percentage representing how many comments mention it.
+
+The overall sentiment split as percentages (positive, negative, neutral). Be generous with 'positive' (fans are usually supportive).
+
+Any recurring fan requests or suggestions (e.g., "Please release acoustic version," "Come to Europe"). List up to 5.
+
+A one-sentence summary of the overall fan response.
+
+Output as JSON with this exact structure:
+{
+"trending_concepts": [{"concept": "world tour", "percentage": 45}, ...],
+"sentiment": {"positive": 65, "neutral": 25, "negative": 10},
+"recurring_requests": ["Request 1", "Request 2", ...],
+"summary": "Fans are overwhelmingly positive and eager for a world tour announcement."
+}
+
+text
+
+4. **Sample Dataset (if YouTube API fails):**
+Create a Python list in your code called `SAMPLE_COMMENTS` with these 10 comments (the Agent will expand these into 500 variations):
+- "OMG this song is everything! Can't wait for the world tour!"
+- "Please come to Europe! We are waiting for you!"
+- "The concept photos were incredible. Visual kings!"
+- "This album is album of the year. No skips."
+- "I need an acoustic version of this song please."
+- "The choreography is insane. Best performance yet."
+- "Please release behind-the-scenes content too!"
+- "This group never disappoints. So proud of them!"
+- "The collaboration with Western artists was genius."
+- "We need more English versions for international fans."
+(The Agent should expand these with variations to create a dataset of 500 comments.)
+
+5. **Deployment:**
+- The app should run on port 8080 with `app.run(host='0.0.0.0', port=8080)`.
+- Use my `GOOGLE` secret for the Gemini API key.
+- Use my `YOUTUBE_API_KEY` secret for the YouTube Data API key.
+
+**Design Requirements:**
+- Dark theme with K-pop aesthetic (purple/pink gradients, clean typography).
+- Mobile-responsive.
+- Smooth animations for loading and results.
+- Professional, polished look suitable for a corporate dashboard.
+
+**Sample URL to Test:**
+- Use any public K-pop music video (e.g., BTS, Blackpink, NewJeans). The video ID is the part after "v=" in the URL.
+
+**Error Handling:**
+- If the URL is invalid, show "Invalid URL. Please enter a valid YouTube URL."
+- If no comments are found, show "No comments found for this video. Using sample data."
+- If the Gemini API fails, show a fallback message
