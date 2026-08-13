@@ -85,18 +85,10 @@ Fan Insight Analyzer is a web application built for the **Agentic Cinema Hackath
 4. Select **"Public Data"** when prompted.
 5. Copy the key.
 
-## 📁 Project Structure
-
-fan-insight-analyzer/
-├── main.py              # Flask application entry point
-├── requirements.txt     # Python dependencies
-├── replit.md            # Replit-specific documentation
-├── README.md            # This file
-└── (static/templates)   # Frontend files (embedded in main.py)
 
 ## 🎯 Why This Matters
 
-For K-pop entertainment companies, understanding fan sentiment is critical for:
+For entertainment companies or content creators, understanding fan sentiment is critical for:
 - **Planning comeback concepts** that resonate with fans
 - **Identifying international market opportunities**
 - **Responding to fan requests** in real-time
