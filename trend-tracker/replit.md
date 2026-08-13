@@ -4,7 +4,9 @@ Fan Insight Analyzer turns K-pop YouTube comments into audience sentiment, trend
 
 ## Run & Operate
 
-- `python main.py` — run Fan Insight Analyzer on port 8080
+- `python main.py` — run Fan Insight Analyzer from the `trend-tracker/` directory on port 8080
+- From the repository root, use `python trend-tracker/main.py`
+- Replit's `Start application` workflow runs `python trend-tracker/main.py`
 - Required secrets: `GOOGLE` and `YOUTUBE_API_KEY`
 - `Use Sample Data` posts `{ "use_sample": true }` to `/analyze` and renders the built-in 200-comment demo dashboard.
 
@@ -17,8 +19,7 @@ Fan Insight Analyzer turns K-pop YouTube comments into audience sentiment, trend
 
 ## Where things live
 
-- `main.py` — production entry point
-- `app.py` — YouTube comment pagination, 200-comment sample fallback, Gemini analysis, and Flask routes
+- `main.py` — complete production entry point, YouTube comment pagination, sample fallback, Gemini analysis, and Flask routes
 - `templates/index.html` — Fan Insight Analyzer dashboard
 - `static/styles.css` — dark K-pop-inspired visual system
 - `static/app.js` — analysis request, sentiment chart, keyword cloud, concepts, and fan requests
@@ -39,5 +40,6 @@ Fan Insight Analyzer turns K-pop YouTube comments into audience sentiment, trend
 
 ## Deployment
 
-- The managed service serves the Flask app on `0.0.0.0:8080`
+- The development workflow serves the Flask app on `0.0.0.0:8080`
+- Autoscale publishing uses Gunicorn with two workers and four threads on `0.0.0.0:8080`
 - `/health` is the startup health endpoint

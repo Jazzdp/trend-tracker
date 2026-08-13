@@ -41,10 +41,25 @@ function renderSentiment(sentiment) {
       </div>`)
     .join("");
   if (sentimentChart) sentimentChart.destroy();
+  if (typeof Chart === "undefined") {
+    const fallback = document.createElement("p");
+    fallback.className = "empty-copy";
+    fallback.textContent = "The chart library could not be loaded. Refresh and try again.";
+    document.querySelector("#sentiment-chart").replaceWith(fallback);
+    return;
+  }
   sentimentChart = new Chart(document.querySelector("#sentiment-chart"), {
     type: "doughnut",
     data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0, hoverOffset: 4 }] },
-    options: { responsive: true, cutout: "73%", plugins: { legend: { display: false }, tooltip: { callbacks: { label: (item) => ` ${item.label}: ${item.raw}%` } } } },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: "73%",
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (item) => ` ${item.label}: ${item.raw}%` } },
+      },
+    },
   });
 }
 
@@ -93,11 +108,12 @@ form.addEventListener("submit", async (event) => {
     summary.textContent = insights.summary;
     fallbackNote.textContent = insights.fallback_message || "";
     fallbackNote.hidden = !insights.fallback_message;
+    // Chart.js needs a visible parent to measure the canvas correctly.
+    results.hidden = false;
     renderSentiment(insights.sentiment);
     renderKeywords(insights.keywords);
     renderConcepts(insights.trending_concepts);
     renderRequests(insights.recurring_requests || insights.fan_requests);
-    results.hidden = false;
     requestAnimationFrame(() => results.scrollIntoView({ behavior: "smooth", block: "start" }));
   } catch (error) {
     errorMessage.textContent = error.message || "Something went wrong. Try again.";
@@ -125,11 +141,12 @@ sampleButton.addEventListener("click", async () => {
     summary.textContent = insights.summary;
     fallbackNote.textContent = insights.fallback_message || "";
     fallbackNote.hidden = !insights.fallback_message;
+    // Chart.js needs a visible parent to measure the canvas correctly.
+    results.hidden = false;
     renderSentiment(insights.sentiment);
     renderKeywords(insights.keywords);
     renderConcepts(insights.trending_concepts);
     renderRequests(insights.recurring_requests);
-    results.hidden = false;
     requestAnimationFrame(() => results.scrollIntoView({ behavior: "smooth", block: "start" }));
   } catch (error) {
     errorMessage.textContent = error.message || "Could not load sample data.";
