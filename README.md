@@ -11,11 +11,9 @@ Fan Insight Analyzer is a web application built for the **Agentic Cinema Hackath
 
 ## 📸 Screenshots
 
-![Dashboard Screenshot](screenshot-dashboard.png)
+![Dashboard Screenshot](fan-insight-analyzer-screenshot)
 *The main dashboard showing sentiment analysis, trending concepts, and fan requests.*
 
-![API Status Check](screenshot-api-status.png)
-*API status section confirming Gemini and YouTube integrations are working.*
 
 ## ✨ Key Features
 
