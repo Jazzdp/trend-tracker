@@ -1,0 +1,62 @@
+Build a complete web app called "Fan Insight Analyzer" for a hackathon.
+
+**IMPORTANT:** Before building the full app, add a **"Test APIs" section** at the top of the page with two buttons:
+1. "Test Gemini API" – Checks if the Gemini key works.
+2. "Test YouTube API" – Checks if the YouTube key works and fetches comments from a test video.
+
+After the APIs are confirmed working, build the full app below.
+
+---
+
+**The Goal:** Analyze K-pop YouTube comments to find trends, sentiment, and fan requests using Gemini.
+
+---
+
+**API Test Section (at the top of the page):**
+
+- A card that says "🔧 API Status Check"
+- Two buttons: "Test Gemini API" and "Test YouTube API"
+- A status message area that shows:
+  - For Gemini: "✅ Gemini API is working!" or "❌ Gemini API failed: [error]"
+  - For YouTube: "✅ YouTube API is working! Fetched [number] comments." or "❌ YouTube API failed: [error]"
+- For the YouTube test, use this test video ID: `dQw4w9WgXcQ` (Rick Astley – Never Gonna Give You Up) – it has many public comments.
+
+---
+
+**Full App (below the API test section):**
+
+1. **Frontend:** A dark-themed section with:
+   - A title: "🎤 Fan Insight Analyzer"
+   - An input field for a YouTube URL.
+   - Two buttons: "Analyze" and "Use Sample Data".
+   - A results dashboard with:
+     - A sentiment pie chart (Positive, Neutral, Negative).
+     - A list of the top 5 trending concepts with percentage bars.
+     - A list of fan requests.
+     - A one-sentence AI summary.
+
+2. **Backend (Flask):**
+   - Create a `/test-gemini` endpoint that sends a test prompt to Gemini: "Say 'Hello, I am working!'" and returns the response.
+   - Create a `/test-youtube` endpoint that fetches comments from the test video ID using the YouTube API.
+   - Create a `/analyze` POST endpoint.
+   - When "Use Sample Data" is clicked, it should use the 200 sample comments.
+   - When "Analyze" is clicked, it should try to fetch comments from the YouTube API using the video ID from the URL. If it fails, automatically fall back to the sample data.
+   - Send the comments to Gemini with the analysis prompt.
+
+3. **Gemini Integration:**
+   - Use the `GOOGLE` secret key for the Gemini API.
+   - Prompt: "Analyze these comments. Identify top 5 trending concepts with percentages, sentiment split (positive/neutral/negative), recurring fan requests, and a one-sentence summary. Output as JSON."
+
+4. **Sample Data (200 comments):** 
+   Generate 200 comments based on these themes: world tour, new album, concept photos, choreography, collaboration, acoustic version, behind-the-scenes, English version, vocals, and styling. Create variations of phrases like "I love the [theme]!", "Please give us more [theme]!", "The [theme] is incredible!".
+
+5. **Testing:** After building, the app must work immediately when I click:
+   - "Test Gemini API" – shows success or failure.
+   - "Test YouTube API" – shows success or failure.
+   - "Use Sample Data" – shows the dashboard with chart, concepts, requests, and summary.
+
+**Secrets to use:** `GOOGLE` (Gemini key) and `YOUTUBE_API_KEY` (YouTube key).
+
+**Deployment:** Must run on port 8080 with `app.run(host='0.0.0.0', port=8080)`.
+
+Put all code in one `main.py` file. Make it clean, well-commented, and production-ready.

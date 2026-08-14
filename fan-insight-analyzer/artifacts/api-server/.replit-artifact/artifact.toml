@@ -1,0 +1,31 @@
+kind = "api"
+previewPath = "/"
+title = "Fan Insight Analyzer"
+version = "1.0.0"
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 8080
+name = "API Server"
+paths = ["/"]
+
+[services.development]
+run = "python ../../main.py"
+
+[services.production]
+
+[services.production.build]
+args = ["uv", "sync"]
+
+[services.production.build.env]
+NODE_ENV = "production"
+
+[services.production.run]
+args = ["python", "../../app.py"]
+
+[services.production.run.env]
+PORT = "8080"
+NODE_ENV = "production"
+
+[services.production.health.startup]
+path = "/health"

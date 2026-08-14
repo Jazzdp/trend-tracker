@@ -1,0 +1,43 @@
+Delete all existing code. Build a completely new web app called "Fan Insight Analyzer."
+
+**Project Overview:**
+A web app for K-pop entertainment companies that analyzes YouTube comments to detect trending concepts, sentiment, and fan requests. The app fetches comments from a YouTube video and uses Gemini to generate strategic insights.
+
+**Tech Stack:**
+- Python with Flask for the backend
+- HTML/CSS/JavaScript for the frontend
+- YouTube Data API v3 for fetching comments
+- Gemini API (Google AI Studio) for analysis
+- Chart.js for visualizations
+
+**Core Functionality:**
+
+1. **Frontend:**
+   - A clean, modern page with a dark theme (K-pop aesthetic: purple/pink accents, gradient backgrounds).
+   - A text input field for a YouTube video URL.
+   - An "Analyze" button.
+   - A results dashboard with:
+     - A word cloud of common keywords (use wordcloud2.js or a simple tag cloud).
+     - A sentiment pie chart (positive, negative, neutral) using Chart.js.
+     - A list of the top 5 trending concepts with percentage bars.
+     - A list of recurring fan requests (bullet points).
+     - A one-sentence summary of the fan response.
+     - Display the total number of comments analyzed.
+   - A loading state while the analysis runs.
+
+2. **Backend (Flask):**
+   - Endpoint: `/analyze` (POST)
+   - Receives: { "url": "https://www.youtube.com/watch?v=VIDEO_ID" }
+   - Extracts the video ID from the URL.
+   - Calls the YouTube Data API v3 to fetch comments.
+     - Use the `commentThreads.list` endpoint.
+     - Fetch up to 500 comments (maxResults=100 per page, paginate).
+     - Extract the comment text from each thread.
+   - If the YouTube API fails (or returns no comments), use a sample dataset of 500 comments (provided below).
+   - Sends the comments to Gemini with the analysis prompt.
+   - Returns the Gemini analysis as JSON.
+
+3. **Gemini Integration:**
+   - Use the `GOOGLE` secret key for the Gemini API.
+   - Call the Gemini 1.5 Flash model: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={API_KEY}`
+   - Send the comments with this prompt:

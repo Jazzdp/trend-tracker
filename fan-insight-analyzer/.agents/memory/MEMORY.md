@@ -1,0 +1,3 @@
+- [Flask artifact routing](flask-artifact-routing.md) — root-level Flask apps need managed commands relative to the artifact service directory.
+- [Fan insight response contract](fan-insight-contract.md) — keep the analyzer aligned to the brief's exact concept, sentiment, request, and summary JSON keys.
+- [Gemini model alias](gemini-model-alias.md) — use Google's current Flash alias when dated Gemini model IDs are retired or restricted for new projects.
